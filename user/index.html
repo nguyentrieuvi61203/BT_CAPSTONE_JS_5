@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhoneStore - Cửa hàng điện thoại</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-gray-50 text-gray-900 flex flex-col min-h-screen">
+    <!-- Navbar -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-30 shadow-sm">
+      <div
+        class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4"
+      >
+        <div class="flex items-center gap-6">
+          <a
+            href="../index.html"
+            class="text-xl font-extrabold text-blue-700 flex items-center gap-2"
+          >
+            <span>📱 PhoneStore</span>
+          </a>
+          <a
+            href="../index.html"
+            class="text-sm text-gray-600 hover:text-blue-700 hidden sm:inline"
+            >Trang chủ</a
+          >
+          <a
+            href="../admin/index.html"
+            class="text-sm text-gray-600 hover:text-blue-700"
+            >Trang Admin</a
+          >
+        </div>
+
+        <div class="flex items-center gap-3">
+          <select
+            id="typeFilter"
+            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 p-2.5"
+          >
+            <option value="all">Tất cả hãng</option>
+            <option value="iphone">iPhone</option>
+            <option value="samsung">Samsung</option>
+          </select>
+
+          <button
+            id="openCartBtn"
+            type="button"
+            class="relative inline-flex items-center gap-2 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2.5"
+          >
+            <span>Giỏ hàng</span>
+            <span
+              id="cartCount"
+              class="bg-white text-blue-700 text-xs font-bold px-2 py-0.5 rounded-full"
+              >0</span
+            >
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Banner -->
+    <header
+      class="bg-gradient-to-r from-blue-700 to-indigo-800 text-white py-10 px-4"
+    >
+      <div
+        class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6"
+      >
+        <div class="space-y-2">
+          <h1 class="text-2xl sm:text-4xl font-bold">Smartphone Chính Hãng</h1>
+          <p class="text-blue-100 text-sm sm:text-base">
+            Lựa chọn các dòng iPhone và Samsung mới nhất với cấu hình chi tiết
+            và đặt hàng nhanh chóng.
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Product Grid -->
+    <main class="max-w-7xl mx-auto px-4 py-8 flex-1 w-full">
+      <div id="loadingState" class="text-center py-12 text-gray-500">
+        Đang tải danh sách sản phẩm...
+      </div>
+      <div
+        id="productList"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+      ></div>
+    </main>
+
+    <!-- Drawer Giỏ hàng Flowbite -->
+    <div
+      id="cartDrawer"
+      class="fixed top-0 right-0 z-40 h-screen p-4 overflow-y-auto transition-transform translate-x-full bg-white w-full max-w-lg shadow-2xl flex flex-col"
+      tabindex="-1"
+      aria-labelledby="cart-drawer-label"
+    >
+      <div
+        class="flex items-center justify-between pb-4 border-b border-gray-200"
+      >
+        <h5
+          id="cart-drawer-label"
+          class="text-base font-bold text-gray-800 uppercase"
+        >
+          Giỏ hàng của bạn
+        </h5>
+        <button
+          id="closeCartBtn"
+          type="button"
+          class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 inline-flex items-center justify-center"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto py-4">
+        <table class="w-full text-sm text-left text-gray-700">
+          <thead class="text-xs text-gray-700 uppercase bg-gray-100">
+            <tr>
+              <th class="px-2 py-2.5">Sản phẩm</th>
+              <th class="px-2 py-2.5 text-center">Số lượng</th>
+              <th class="px-2 py-2.5 text-right">Thành tiền</th>
+              <th class="px-2 py-2.5 text-center">Xóa</th>
+            </tr>
+          </thead>
+          <tbody id="cartTableBody" class="divide-y divide-gray-200"></tbody>
+        </table>
+      </div>
+
+      <div class="pt-4 border-t border-gray-200 space-y-3 bg-white">
+        <div
+          class="flex items-center justify-between text-lg font-bold text-gray-900"
+        >
+          <span>Tổng thanh toán:</span>
+          <span id="cartTotal" class="text-blue-700">$0</span>
+        </div>
+        <button
+          id="checkoutBtn"
+          type="button"
+          class="w-full text-white bg-emerald-600 hover:bg-emerald-700 focus:ring-4 focus:ring-emerald-300 font-semibold rounded-lg text-sm px-5 py-3 transition"
+        >
+          Thanh toán ngay
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast thông báo -->
+    <div
+      id="toastAlert"
+      class="hidden fixed bottom-5 right-5 z-50 flex items-center w-full max-w-xs p-4 text-gray-700 bg-white rounded-lg shadow-lg border border-gray-200"
+      role="alert"
+    >
+      <div
+        class="inline-flex items-center justify-center flex-shrink-0 w-8 h-8 text-green-600 bg-green-100 rounded-lg"
+      >
+        ✓
+      </div>
+      <div id="toastMessage" class="ms-3 text-sm font-medium">
+        Đã thêm vào giỏ hàng!
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+    <script type="module" src="./user.js"></script>
+  </body>
+</html>
