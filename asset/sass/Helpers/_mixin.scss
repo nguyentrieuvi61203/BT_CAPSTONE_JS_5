@@ -1,0 +1,29 @@
+// Responsive media query mixin
+@mixin respond-to($screen) {
+  @if map-has-key($breakpoints, $screen) {
+    $value: map-get($breakpoints, $screen);
+    @media screen and (max-width: $value) {
+      @content;
+    }
+  } @else {
+    @warn "Breakpoint `#{$screen}` không tồn tại trong $breakpoints.";
+  }
+}
+
+@mixin flex-center($gap: 0) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  @if $gap != 0 {
+    gap: $gap;
+  }
+}
+
+@mixin card-hover {
+  transition: $transition-base;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow-md;
+  }
+}

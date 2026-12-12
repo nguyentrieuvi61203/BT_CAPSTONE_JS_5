@@ -1,0 +1,15 @@
+// Base reset (safe alongside Tailwind CDN / Flowbite)
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+body {
+  font-family: $font-main;
+}

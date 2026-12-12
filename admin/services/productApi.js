@@ -1,4 +1,4 @@
-const API_URL = "https://6b1b9e8911ecea21e8b73d29.mockapi.io/api/Project_JS";
+const API_URL = "https://6b1cfc407373e3cd83ecd806.mockapi.io/Products";
 
 const apiClient = axios.create({
   baseURL: API_URL,
@@ -10,13 +10,13 @@ const apiClient = axios.create({
 
 export const productApi = {
   getAll() {
-    return apiClient.get("/");
+    return apiClient.get("");
   },
   getById(id) {
     return apiClient.get(`/${id}`);
   },
   create(productData) {
-    return apiClient.post("/", productData);
+    return apiClient.post("", productData);
   },
   update(id, productData) {
     return apiClient.put(`/${id}`, productData);

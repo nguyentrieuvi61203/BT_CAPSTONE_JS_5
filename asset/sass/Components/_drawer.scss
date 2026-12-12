@@ -1,0 +1,6 @@
+// Customer cart drawer styling overrides
+#cartDrawer {
+  @include respond-to("sm") {
+    max-width: 100%;
+  }
+}

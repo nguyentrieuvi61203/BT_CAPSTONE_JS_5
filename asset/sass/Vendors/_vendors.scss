@@ -1,0 +1,15 @@
+// Third-party vendor overrides (Flowbite / Tailwind CDN)
+// Keep Flowbite's SVG chevron cleanly aligned without duplicate native picker icon
+select {
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  appearance: none !important;
+  background-repeat: no-repeat !important;
+  background-position: right 0.75rem center !important;
+  padding-right: 2.5rem !important;
+  line-height: 1.25 !important;
+
+  &::picker-icon {
+    display: none !important;
+  }
+}

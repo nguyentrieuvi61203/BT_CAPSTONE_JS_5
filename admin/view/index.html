@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📱 PhoneStore - Quản trị sản phẩm</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../asset/css/main.css" />
+  </head>
+  <body class="bg-slate-50 text-gray-900 flex flex-col min-h-screen">
+    <!-- Unified Header / Navbar (NO Cart button on Admin page) -->
+    <nav class="ps-navbar">
+      <div class="ps-navbar__inner">
+        <div class="ps-navbar__left">
+          <a href="../../index.html" class="ps-navbar__brand">
+            <span>📱 PhoneStore</span>
+          </a>
+          <div class="ps-navbar__menu">
+            <a href="../../index.html" class="ps-navbar__link">
+              <i class="fa-solid fa-house"></i>
+              <span>Trang chủ</span>
+            </a>
+            <a
+              href="../../customer/view/index.html"
+              class="ps-navbar__link ps-navbar__link--switch"
+            >
+              <i class="fa-solid fa-store"></i>
+              <span>Cửa hàng</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="ps-navbar__right">
+          <span class="ps-navbar__role-pill">
+            <i class="fa-solid fa-user-gear"></i>
+            <span>Trang quản trị</span>
+          </span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Admin Workspace -->
+    <main class="max-w-7xl mx-auto px-4 py-8 flex-1 w-full">
+      <section class="ps-admin-card">
+        <!-- Thanh tiêu đề Quản lý + Nút Thêm sản phẩm (đã chuyển xuống từ Header) -->
+        <div class="ps-admin-card__banner">
+          <div class="ps-admin-card__heading">
+            <div class="ps-admin-card__heading-icon">
+              <i class="fa-solid fa-boxes-stacked"></i>
+            </div>
+            <div>
+              <h1>Quản lý danh mục điện thoại</h1>
+            </div>
+          </div>
+
+          <button
+            id="openAddModalBtn"
+            type="button"
+            class="ps-admin-card__add-btn"
+          >
+            <i class="fa-solid fa-circle-plus"></i>
+            <span>Thêm sản phẩm</span>
+          </button>
+        </div>
+
+        <!-- Thanh công cụ Tìm kiếm & Sắp xếp -->
+        <div class="ps-admin-card__toolbar">
+          <div class="ps-admin-card__search-wrap">
+            <label for="searchInput" class="sr-only">Tìm kiếm sản phẩm</label>
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Tìm kiếm sản phẩm theo tên..."
+              class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full"
+            />
+          </div>
+
+          <div class="ps-admin-card__sort-wrap">
+            <label for="sortPriceSelect" class="sr-only">Sắp xếp theo giá</label>
+            <select
+              id="sortPriceSelect"
+              class="bg-white border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full"
+            >
+              <option value="default">Sắp xếp giá: Mặc định</option>
+              <option value="asc">Giá: Thấp đến cao</option>
+              <option value="desc">Giá: Cao đến thấp</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Bảng danh sách sản phẩm -->
+        <div class="relative overflow-x-auto">
+          <table class="w-full text-sm text-left text-gray-700">
+            <thead class="text-xs text-gray-700 uppercase bg-gray-100 border-b">
+              <tr>
+                <th class="px-4 py-3.5">ID</th>
+                <th class="px-4 py-3.5">Hình ảnh</th>
+                <th class="px-4 py-3.5">Tên sản phẩm</th>
+                <th class="px-4 py-3.5">Giá ($)</th>
+                <th class="px-4 py-3.5">Loại</th>
+                <th class="px-4 py-3.5">Thông số kỹ thuật</th>
+                <th class="px-4 py-3.5">Mô tả</th>
+                <th class="px-4 py-3.5 text-center">
+                  <i class="fa-solid fa-gear mr-1 text-gray-500"></i>
+                  Hành động
+                </th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody" class="divide-y divide-gray-200"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Unified Footer -->
+    <footer class="ps-footer">
+      <div class="ps-footer__social-bar">
+        <div class="ps-footer__social-inner">
+          <span class="ps-footer__social-text">
+            <i class="fa-solid fa-share-nodes mr-2 text-blue-400"></i>
+            Kết nối với PhoneStore trên các nền tảng mạng xã hội:
+          </span>
+          <div class="ps-footer__social-list">
+            <a href="../../customer/view/index.html" aria-label="Facebook" title="Facebook">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="../../customer/view/index.html" aria-label="Instagram" title="Instagram">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="../../customer/view/index.html" aria-label="YouTube" title="YouTube">
+              <i class="fa-brands fa-youtube"></i>
+            </a>
+            <a href="../../customer/view/index.html" aria-label="TikTok" title="TikTok">
+              <i class="fa-brands fa-tiktok"></i>
+            </a>
+            <a href="../../customer/view/index.html" aria-label="GitHub" title="GitHub">
+              <i class="fa-brands fa-github"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-footer__main">
+        <div>
+          <h3 class="ps-footer__title">
+            <span>📱 PhoneStore</span>
+          </h3>
+          <p class="ps-footer__desc">
+            Hệ thống quản trị sản phẩm tập trung cho cửa hàng PhoneStore, đồng
+            bộ dữ liệu trực tiếp qua MockAPI và hỗ trợ cập nhật tức thì.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="ps-footer__title">
+            <i class="fa-solid fa-tags text-blue-400"></i>
+            <span>Thương hiệu</span>
+          </h3>
+          <ul class="ps-footer__links">
+            <li>
+              <a href="../../customer/view/index.html">
+                <i class="fa-brands fa-apple"></i>
+                <span>iPhone</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../customer/view/index.html">
+                <i class="fa-solid fa-mobile-screen"></i>
+                <span>Samsung</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../customer/view/index.html">
+                <i class="fa-solid fa-store"></i>
+                <span>Xem toàn bộ cửa hàng</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="ps-footer__title">
+            <i class="fa-solid fa-compass text-blue-400"></i>
+            <span>Điều hướng</span>
+          </h3>
+          <ul class="ps-footer__links">
+            <li>
+              <a href="../../index.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Trang chủ</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../customer/view/index.html">
+                <i class="fa-solid fa-store"></i>
+                <span>Cửa hàng</span>
+              </a>
+            </li>
+            <li>
+              <a href="./index.html">
+                <i class="fa-solid fa-user-gear"></i>
+                <span>Trang quản trị</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="ps-footer__title">
+            <i class="fa-solid fa-headset text-blue-400"></i>
+            <span>Liên hệ</span>
+          </h3>
+          <ul class="ps-footer__contact">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>TP. Hồ Chí Minh, Việt Nam</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>support@phonestore.vn</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>1900 6868</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-clock"></i>
+              <span>08:00 – 21:00 (Thứ 2 – CN)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ps-footer__bottom">
+        © 2026 <strong>📱 PhoneStore</strong> — Hệ thống bán hàng &amp; quản trị
+        điện thoại.
+      </div>
+    </footer>
+
+    <!-- Modal Thêm / Cập nhật sản phẩm -->
+    <div
+      id="productModal"
+      tabindex="-1"
+      aria-hidden="true"
+      class="hidden overflow-y-auto overflow-x-hidden fixed top-0 right-0 left-0 z-50 justify-center items-center w-full md:inset-0 h-[calc(100%-1rem)] max-h-full"
+    >
+      <div class="relative p-4 w-full max-w-2xl max-h-full">
+        <div
+          class="relative bg-white rounded-xl shadow-xl border border-gray-200"
+        >
+          <div class="flex items-center justify-between p-4 border-b rounded-t">
+            <h3
+              id="modalTitle"
+              class="text-lg font-bold text-gray-900 flex items-center gap-2"
+            >
+              <i class="fa-solid fa-circle-plus text-emerald-600"></i>
+              <span>Thêm sản phẩm mới</span>
+            </h3>
+            <button
+              id="closeModalIconBtn"
+              type="button"
+              class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 inline-flex justify-center items-center"
+            >
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+
+          <form id="productForm" class="p-5 space-y-4" novalidate>
+            <input type="hidden" id="productId" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label
+                  for="name"
+                  class="block mb-1 text-sm font-medium text-gray-900"
+                  >Tên sản phẩm *</label
+                >
+                <input
+                  type="text"
+                  id="name"
+                  placeholder="VD: iPhone 15 Pro"
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+                />
+                <p id="err-name" class="text-xs text-red-600 mt-1 hidden"></p>
+              </div>
+
+              <div>
+                <label
+                  for="price"
+                  class="block mb-1 text-sm font-medium text-gray-900"
+                  >Giá ($) *</label
+                >
+                <input
+                  type="number"
+                  id="price"
+                  placeholder="VD: 1000"
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+                />
+                <p id="err-price" class="text-xs text-red-600 mt-1 hidden"></p>
+              </div>
+
+              <div>
+                <label
+                  for="type"
+                  class="block mb-1 text-sm font-medium text-gray-900"
+                  >Loại sản phẩm *</label
+                >
+                <select
+                  id="type"
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+                >
+                  <option value="">-- Chọn hãng --</option>
+                  <option value="iphone">iphone</option>
+                  <option value="samsung">samsung</option>
+                </select>
+                <p id="err-type" class="text-xs text-red-600 mt-1 hidden"></p>
+              </div>
+
+              <div>
+                <label
+                  for="screen"
+                  class="block mb-1 text-sm font-medium text-gray-900"
+                  >Màn hình *</label
+                >
+                <input
+                  type="text"
+                  id="screen"
+                  placeholder="VD: screen 6.8"
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+                />
+                <p id="err-screen" class="text-xs text-red-600 mt-1 hidden"></p>
+              </div>
+
+              <div>
+                <label
+                  for="backCamera"
+                  class="block mb-1 text-sm font-medium text-gray-900"
+                  >Camera sau *</label
+                >
+                <input
+                  type="text"
+                  id="backCamera"
+                  placeholder="VD: 2 camera 12 MP"
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+                />
+                <p
+                  id="err-backCamera"
+                  class="text-xs text-red-600 mt-1 hidden"
+                ></p>
+              </div>
+
+              <div>
+                <label
+                  for="frontCamera"
+                  class="block mb-1 text-sm font-medium text-gray-900"
+                  >Camera trước *</label
+                >
+                <input
+                  type="text"
+                  id="frontCamera"
+                  placeholder="VD: 7 MP"
+                  class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+                />
+                <p
+                  id="err-frontCamera"
+                  class="text-xs text-red-600 mt-1 hidden"
+                ></p>
+              </div>
+            </div>
+
+            <div>
+              <label
+                for="img"
+                class="block mb-1 text-sm font-medium text-gray-900"
+                >Đường dẫn hình ảnh (URL) *</label
+              >
+              <input
+                type="text"
+                id="img"
+                placeholder="https://..."
+                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+              />
+              <p id="err-img" class="text-xs text-red-600 mt-1 hidden"></p>
+            </div>
+
+            <div>
+              <label
+                for="desc"
+                class="block mb-1 text-sm font-medium text-gray-900"
+                >Mô tả sản phẩm *</label
+              >
+              <textarea
+                id="desc"
+                rows="2"
+                placeholder="Thiết kế mang tính đột phá..."
+                class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg block w-full p-2.5"
+              ></textarea>
+              <p id="err-desc" class="text-xs text-red-600 mt-1 hidden"></p>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-3 border-t">
+              <button
+                id="cancelModalBtn"
+                type="button"
+                class="inline-flex items-center gap-1.5 text-gray-700 bg-gray-100 hover:bg-gray-200 font-medium rounded-lg text-sm px-4 py-2.5"
+              >
+                <i class="fa-solid fa-xmark"></i>
+                <span>Hủy</span>
+              </button>
+              <button
+                id="submitBtn"
+                type="submit"
+                class="inline-flex items-center gap-1.5 text-white bg-blue-700 hover:bg-blue-800 font-medium rounded-lg text-sm px-5 py-2.5"
+              >
+                <i class="fa-solid fa-floppy-disk"></i>
+                <span>Lưu sản phẩm</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+    <script type="module" src="../controller/admin.js"></script>
+  </body>
+</html>

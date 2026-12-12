@@ -1,0 +1,10 @@
+// Toast notification styling
+#toastAlert {
+  transition: $transition-base;
+
+  @include respond-to("sm") {
+    left: 1rem;
+    right: 1rem;
+    max-width: calc(100% - 2rem);
+  }
+}

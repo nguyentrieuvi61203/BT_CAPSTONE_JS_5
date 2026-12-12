@@ -1,0 +1,164 @@
+// Landing / Portal page (index.html) styles
+// Icon + title resting cards that expand & pop up description smoothly on hover
+.portal-grid {
+  align-items: center;
+  min-height: 295px;
+
+  @include respond-to("sm") {
+    align-items: stretch;
+    min-height: auto;
+  }
+}
+
+.portal-card {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    height 0.45s ease,
+    transform 0.45s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.45s ease;
+
+  &__icon-stage {
+    height: 200px;
+    padding: 0 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.85rem;
+    transition:
+      height 0.45s ease,
+      gap 0.4s ease;
+  }
+
+  &__icon-box {
+    width: 4.5rem;
+    height: 4.5rem;
+    border-radius: 1.05rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.85rem;
+    transition:
+      width 0.4s ease,
+      height 0.4s ease,
+      font-size 0.4s ease;
+  }
+
+  &__title {
+    text-align: center;
+    letter-spacing: -0.01em;
+  }
+
+  &__info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -136px;
+    height: 132px;
+    padding: 1rem 1.35rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(15, 23, 42, 0.72);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 1rem 1rem 0 0;
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      bottom 0.32s ease,
+      opacity 0.32s ease,
+      transform 0.32s ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    height: 282px;
+    transform: scale(1.03);
+    background-color: rgba(255, 255, 255, 0.14);
+    outline: none;
+
+    .portal-card__icon-stage {
+      height: 150px;
+      gap: 0.6rem;
+    }
+
+    .portal-card__icon-box {
+      width: 3.6rem;
+      height: 3.6rem;
+      font-size: 1.45rem;
+    }
+
+    .portal-card__info {
+      bottom: 0;
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  &--customer {
+    &:hover,
+    &:focus-visible {
+      border-color: #60a5fa;
+      box-shadow: 0 18px 36px rgba(37, 99, 235, 0.28);
+    }
+  }
+
+  &--admin {
+    &:hover,
+    &:focus-visible {
+      border-color: #34d399;
+      box-shadow: 0 18px 36px rgba(16, 185, 129, 0.26);
+    }
+  }
+
+  // Touch / small screens: always show full info so users can tap directly without hover
+  @media (hover: none), screen and (max-width: 640px) {
+    height: auto;
+
+    &__icon-stage {
+      height: auto;
+      padding: 1.5rem 1.5rem 0.75rem;
+    }
+
+    &__icon-box {
+      width: 3.5rem;
+      height: 3.5rem;
+      font-size: 1.4rem;
+    }
+
+    &__info {
+      position: static;
+      height: auto;
+      bottom: 0;
+      opacity: 1;
+      transform: none;
+      background: transparent;
+      backdrop-filter: none;
+      border-top: none;
+      padding: 0.25rem 1.5rem 1.5rem;
+    }
+
+    &:hover,
+    &:focus-visible {
+      height: auto;
+      transform: none;
+
+      .portal-card__icon-stage {
+        height: auto;
+      }
+
+      .portal-card__icon-box {
+        width: 3.5rem;
+        height: 3.5rem;
+        font-size: 1.4rem;
+      }
+    }
+  }
+}

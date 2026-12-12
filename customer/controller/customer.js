@@ -1,5 +1,5 @@
-import { Product } from "../models/Product.js";
-import { CartItem } from "../models/CartItem.js";
+import { Product } from "../model/Product.js";
+import { CartItem } from "../model/CartItem.js";
 import { productApi } from "../services/productApi.js";
 
 const CART_STORAGE_KEY = "PHONESTORE_CART";
@@ -9,9 +9,12 @@ let cart = [];
 let cartDrawerInstance = null;
 
 // DOM Elements
+const storeNavbarEl = document.getElementById("storeNavbar");
 const productListEl = document.getElementById("productList");
 const loadingStateEl = document.getElementById("loadingState");
 const typeFilterEl = document.getElementById("typeFilter");
+const productCountBadgeEl = document.getElementById("productCountBadge");
+const footerFilterLinks = document.querySelectorAll("[data-footer-filter]");
 const cartTableBodyEl = document.getElementById("cartTableBody");
 const cartTotalEl = document.getElementById("cartTotal");
 const cartCountEl = document.getElementById("cartCount");
@@ -51,6 +54,10 @@ function loadCartFromStorage() {
 
 // Render danh sách sản phẩm ra thẻ <div>
 function renderProducts(list) {
+  if (productCountBadgeEl) {
+    productCountBadgeEl.textContent = `${list.length} sản phẩm`;
+  }
+
   if (!list.length) {
     productListEl.innerHTML = `
             <div class="col-span-full text-center py-12 text-gray-500">
@@ -63,57 +70,136 @@ function renderProducts(list) {
   productListEl.innerHTML = list
     .map(
       (product) => `
-            <div class="bg-white border border-gray-200 rounded-xl shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
-                <div>
-                    <div class="relative bg-white p-4 flex items-center justify-center h-56 border-b border-gray-100">
-                        <img src="${product.img}" alt="${product.name}"
-                            onerror="this.src='https://placehold.co/300x300?text=No+Image'"
-                            class="max-h-48 object-contain" />
-                        <span class="absolute top-3 left-3 text-xs font-semibold uppercase px-2.5 py-0.5 rounded ${
-                          product.type.toLowerCase() === "iphone"
-                            ? "bg-blue-100 text-blue-800"
-                            : "bg-indigo-100 text-indigo-800"
-                        }">
-                            ${product.type}
-                        </span>
-                    </div>
-
-                    <div class="p-4 space-y-2">
-                        <div class="flex items-start justify-between gap-2">
-                            <h3 class="text-lg font-bold text-gray-900 line-clamp-1">${product.name}</h3>
-                            <span class="text-lg font-extrabold text-blue-700">$${product.price.toLocaleString()}</span>
-                        </div>
-                        <p class="text-xs text-gray-500 line-clamp-2">${product.desc}</p>
-                        <ul class="text-xs text-gray-600 space-y-1 pt-2 border-t border-gray-100">
-                            <li><span class="font-medium text-gray-800">Màn hình:</span> ${product.screen}</li>
-                            <li><span class="font-medium text-gray-800">Camera sau:</span> ${product.backCamera}</li>
-                            <li><span class="font-medium text-gray-800">Camera trước:</span> ${product.frontCamera}</li>
-                        </ul>
-                    </div>
+            <div class="ps-product-card">
+                <div class="ps-product-card__media">
+                    <img src="${product.img}" alt="${product.name}"
+                        onerror="this.src='https://placehold.co/300x300?text=No+Image'" />
+                    <span class="absolute top-3 left-3 text-xs font-semibold uppercase px-2.5 py-0.5 rounded ${
+                      (product.type || "").toLowerCase() === "iphone"
+                        ? "bg-blue-100 text-blue-800"
+                        : "bg-indigo-100 text-indigo-800"
+                    }">
+                        ${product.type}
+                    </span>
                 </div>
 
-                <div class="p-4 pt-0">
-                    <button type="button" data-add-id="${product.id}"
-                        class="w-full text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2.5 transition">
-                        + Thêm vào giỏ hàng
-                    </button>
+                <div class="ps-product-card__details">
+                    <div class="ps-product-card__head">
+                        <h3 class="text-base font-bold text-gray-900 line-clamp-1">${product.name}</h3>
+                        <span class="text-base font-extrabold text-blue-700 shrink-0">$${product.price.toLocaleString()}</span>
+                    </div>
+
+                    <div class="ps-product-card__extra">
+                        <div class="space-y-1.5">
+                            <div class="ps-product-card__desc-wrap">
+                                <p class="ps-product-card__desc text-xs text-gray-500 line-clamp-2">${product.desc}</p>
+                                <button type="button" data-toggle-desc="${product.id}" class="ps-product-card__more-btn hidden">
+                                    <span>Xem thêm</span>
+                                    <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                                </button>
+                            </div>
+                            <ul class="text-xs text-gray-600 space-y-1 pt-2 border-t border-gray-100">
+                                <li class="ps-product-card__spec line-clamp-1"><span class="font-medium text-gray-800">Màn hình:</span> ${product.screen}</li>
+                                <li class="ps-product-card__spec line-clamp-1"><span class="font-medium text-gray-800">Camera sau:</span> ${product.backCamera}</li>
+                                <li class="ps-product-card__spec line-clamp-1"><span class="font-medium text-gray-800">Camera trước:</span> ${product.frontCamera}</li>
+                            </ul>
+                        </div>
+
+                        <button type="button" data-add-id="${product.id}"
+                            class="w-full inline-flex items-center justify-center gap-2 text-white bg-blue-700 hover:bg-blue-800 focus:ring-4 focus:ring-blue-300 font-medium rounded-lg text-sm px-4 py-2.5 transition">
+                            <i class="fa-solid fa-cart-plus"></i>
+                            <span>Thêm vào giỏ hàng</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         `,
     )
     .join("");
+
+  requestAnimationFrame(updateDescOverflowButtons);
+}
+
+// Kiểm tra mô tả dài vượt quá 2 dòng để tự hiện nút "Xem thêm"
+function updateDescOverflowButtons() {
+  const cards = productListEl.querySelectorAll(".ps-product-card");
+  cards.forEach((card) => {
+    const descEl = card.querySelector(".ps-product-card__desc");
+    const toggleBtn = card.querySelector("[data-toggle-desc]");
+    if (!descEl || !toggleBtn) return;
+
+    if (card.classList.contains("is-expanded")) {
+      toggleBtn.classList.remove("hidden");
+      card.classList.add("has-more");
+      return;
+    }
+
+    const isOverflowing = descEl.scrollHeight > descEl.clientHeight + 1;
+    toggleBtn.classList.toggle("hidden", !isOverflowing);
+    card.classList.toggle("has-more", isOverflowing);
+  });
+}
+
+// Mở rộng / thu gọn khung thẻ sản phẩm khi bấm "Xem thêm" / "Thu gọn"
+function toggleCardDescription(toggleBtn) {
+  const card = toggleBtn.closest(".ps-product-card");
+  if (!card) return;
+
+  const detailsEl = card.querySelector(".ps-product-card__details");
+  const descEl = card.querySelector(".ps-product-card__desc");
+  const specItems = card.querySelectorAll(".ps-product-card__spec");
+  const isTouchLayout = window.matchMedia(
+    "(hover: none), (max-width: 640px)",
+  ).matches;
+  const isExpanding = !card.classList.contains("is-expanded");
+
+  if (isExpanding) {
+    const startCardHeight = card.offsetHeight;
+    const startDetailsHeight = detailsEl.offsetHeight;
+
+    card.classList.add("is-expanded");
+    descEl.classList.remove("line-clamp-2");
+    specItems.forEach((li) => li.classList.remove("line-clamp-1"));
+    toggleBtn.innerHTML =
+      '<span>Thu gọn</span> <i class="fa-solid fa-chevron-up text-[10px]"></i>';
+
+    if (!isTouchLayout) {
+      detailsEl.style.transition = "none";
+      detailsEl.style.height = "auto";
+      const fullDetailsHeight = Math.max(238, detailsEl.offsetHeight);
+      detailsEl.style.height = `${startDetailsHeight}px`;
+      card.style.height = `${startCardHeight}px`;
+
+      void card.offsetHeight;
+
+      detailsEl.style.transition = "";
+      detailsEl.style.height = `${fullDetailsHeight}px`;
+      card.style.height = `${204 + fullDetailsHeight}px`;
+    }
+  } else {
+    card.classList.remove("is-expanded");
+    descEl.classList.add("line-clamp-2");
+    specItems.forEach((li) => li.classList.add("line-clamp-1"));
+    toggleBtn.innerHTML =
+      '<span>Xem thêm</span> <i class="fa-solid fa-chevron-down text-[10px]"></i>';
+    toggleBtn.blur();
+
+    card.style.height = "";
+    detailsEl.style.height = "";
+  }
 }
 
 // Lọc sản phẩm theo dropdown (iphone / samsung / all)
 function handleFilterChange() {
   const selectedType = typeFilterEl.value.toLowerCase();
+
   if (selectedType === "all") {
     renderProducts(productList);
     return;
   }
 
   const filtered = productList.filter(
-    (item) => item.type.toLowerCase() === selectedType,
+    (item) => (item.type || "").toLowerCase() === selectedType,
   );
   renderProducts(filtered);
 }
@@ -211,8 +297,9 @@ function renderCart() {
                     </td>
                     <td class="px-2 py-3 text-center">
                         <button type="button" data-del-id="${item.id}"
-                            class="text-red-600 hover:text-red-800 font-medium text-xs px-2 py-1 rounded hover:bg-red-50">
-                            Xóa
+                            class="inline-flex items-center gap-1 text-red-600 hover:text-red-800 font-medium text-xs px-2 py-1 rounded hover:bg-red-50">
+                            <i class="fa-solid fa-trash-can"></i>
+                            <span>Xóa</span>
                         </button>
                     </td>
                 </tr>
@@ -238,8 +325,17 @@ function handleCheckout() {
   showToast("Thanh toán thành công! Cảm ơn bạn đã mua hàng.");
 }
 
+// Hiệu ứng chuyển màu header mượt khi cuộn trang qua banner
+function handleNavbarScroll() {
+  if (!storeNavbarEl) return;
+  storeNavbarEl.classList.toggle("is-scrolled", window.scrollY > 80);
+}
+
 // Khởi tạo ứng dụng
 async function init() {
+  handleNavbarScroll();
+  window.addEventListener("scroll", handleNavbarScroll, { passive: true });
+
   // Khởi tạo Drawer Flowbite bằng JS để chủ động đóng/mở
   const drawerEl = document.getElementById("cartDrawer");
   if (drawerEl && window.Drawer) {
@@ -258,11 +354,30 @@ async function init() {
   // Sự kiện lọc, thêm giỏ hàng, thao tác trong giỏ, thanh toán
   typeFilterEl.addEventListener("change", handleFilterChange);
 
+  footerFilterLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      typeFilterEl.value = link.dataset.footerFilter;
+      handleFilterChange();
+    });
+  });
+
   productListEl.addEventListener("click", (e) => {
+    const toggleBtn = e.target.closest("[data-toggle-desc]");
+    if (toggleBtn) {
+      toggleCardDescription(toggleBtn);
+      return;
+    }
+
     const addBtn = e.target.closest("[data-add-id]");
     if (addBtn) {
       addToCart(addBtn.dataset.addId);
     }
+  });
+
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(updateDescOverflowButtons, 150);
   });
 
   cartTableBodyEl.addEventListener("click", (e) => {
@@ -286,7 +401,7 @@ async function init() {
   } catch (error) {
     console.error("Lỗi tải danh sách sản phẩm:", error);
     loadingStateEl.textContent =
-      "Không thể tải dữ liệu từ MockAPI. Hãy kiểm tra lại đường dẫn API_URL.";
+      "Không thể tải dữ liệu từ MockAPI. Hãy kiểm tra lại đường dẫn API_URL trong customer/services/productApi.js.";
     loadingStateEl.classList.replace("text-gray-500", "text-red-600");
   }
 }

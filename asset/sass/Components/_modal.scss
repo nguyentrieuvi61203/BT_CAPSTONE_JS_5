@@ -1,0 +1,6 @@
+// Admin modal styling overrides
+#productModal {
+  @include respond-to("sm") {
+    padding: 0.5rem;
+  }
+}
