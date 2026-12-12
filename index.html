@@ -3,86 +3,104 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Capstone JS - Hệ thống bán điện thoại</title>
+    <title>📱 PhoneStore - Hệ thống cửa hàng điện thoại</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link
       href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css"
       rel="stylesheet"
     />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./asset/css/main.css" />
   </head>
   <body
-    class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 min-h-screen flex items-center justify-center p-4 text-white"
+    class="bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900 min-h-screen flex flex-col justify-between text-white"
   >
-    <div class="max-w-3xl w-full text-center space-y-8">
-      <div class="space-y-2">
-        <span
-          class="bg-blue-500/20 text-blue-300 text-xs font-semibold px-3 py-1 rounded-full border border-blue-400/30"
-        >
-          CAPSTONE JAVASCRIPT PROJECT
-        </span>
-        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">
-          Hệ Thống Cửa Hàng Điện Thoại
-        </h1>
-        <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
-          Chọn phân hệ bạn muốn truy cập để trải nghiệm mua sắm hoặc quản lý
-          danh mục sản phẩm.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 text-left">
-        <!-- Card Customer -->
-        <a
-          href="./user/index.html"
-          class="group block p-6 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl hover:bg-white/15 hover:border-blue-400 transition duration-200"
-        >
-          <div
-            class="w-12 h-12 rounded-xl bg-blue-600 flex items-center justify-center mb-4 text-xl font-bold"
-          >
-            🛒
-          </div>
-          <h2
-            class="text-xl font-bold mb-2 group-hover:text-blue-300 transition"
-          >
-            Trang Bán Hàng (User)
-          </h2>
-          <p class="text-sm text-slate-300 mb-4">
-            Xem danh sách điện thoại, lọc theo hãng iPhone/Samsung, thêm vào giỏ
-            hàng, chỉnh sửa số lượng và thanh toán.
-          </p>
+    <main class="flex-1 flex items-center justify-center p-4 py-12">
+      <div class="max-w-3xl w-full text-center space-y-8">
+        <div class="space-y-3">
           <span
-            class="inline-flex items-center text-sm font-semibold text-blue-400 group-hover:translate-x-1 transition"
+            class="inline-flex items-center gap-2 bg-blue-500/20 text-blue-300 text-xs font-semibold px-3.5 py-1.5 rounded-full border border-blue-400/30"
           >
-            Vào cửa hàng →
+            <i class="fa-solid fa-layer-group"></i>
+            CAPSTONE JAVASCRIPT PROJECT
           </span>
-        </a>
-
-        <!-- Card Admin -->
-        <a
-          href="./admin/index.html"
-          class="group block p-6 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl hover:bg-white/15 hover:border-emerald-400 transition duration-200"
-        >
-          <div
-            class="w-12 h-12 rounded-xl bg-emerald-600 flex items-center justify-center mb-4 text-xl font-bold"
-          >
-            ⚙️
-          </div>
-          <h2
-            class="text-xl font-bold mb-2 group-hover:text-emerald-300 transition"
-          >
-            Trang Quản Trị (Admin)
-          </h2>
-          <p class="text-sm text-slate-300 mb-4">
-            Quản lý kho sản phẩm qua MockAPI: thêm mới, cập nhật, xóa, kiểm tra
-            dữ liệu, tìm kiếm và sắp xếp theo giá.
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight">
+            📱 PhoneStore
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto">
+            Hệ thống bán lẻ &amp; quản trị điện thoại chính hãng. Chọn phân hệ
+            bạn muốn truy cập để bắt đầu.
           </p>
-          <span
-            class="inline-flex items-center text-sm font-semibold text-emerald-400 group-hover:translate-x-1 transition"
+        </div>
+
+        <div class="portal-grid grid grid-cols-1 sm:grid-cols-2 gap-6 text-left">
+          <!-- Card Customer -->
+          <a
+            href="./customer/view/index.html"
+            aria-label="Truy cập Cửa hàng (Customer)"
+            class="portal-card portal-card--customer group block bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl"
           >
-            Vào trang quản trị →
-          </span>
-        </a>
+            <div class="portal-card__icon-stage">
+              <div
+                class="portal-card__icon-box bg-blue-600 text-white shadow-lg shadow-blue-900/40"
+              >
+                <i class="fa-solid fa-store"></i>
+              </div>
+              <h2
+                class="portal-card__title text-lg font-bold text-white group-hover:text-blue-300 transition"
+              >
+                Cửa hàng (Customer)
+              </h2>
+            </div>
+
+            <div class="portal-card__info">
+              <p class="text-sm text-slate-300 leading-relaxed text-center">
+                Khám phá danh sách điện thoại, phân loại theo hãng
+                iPhone/Samsung, thêm vào giỏ hàng, chỉnh sửa số lượng và thanh
+                toán nhanh.
+              </p>
+            </div>
+          </a>
+
+          <!-- Card Admin -->
+          <a
+            href="./admin/view/index.html"
+            aria-label="Truy cập Quản trị (Admin)"
+            class="portal-card portal-card--admin group block bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl"
+          >
+            <div class="portal-card__icon-stage">
+              <div
+                class="portal-card__icon-box bg-emerald-600 text-white shadow-lg shadow-emerald-900/40"
+              >
+                <i class="fa-solid fa-user-gear"></i>
+              </div>
+              <h2
+                class="portal-card__title text-lg font-bold text-white group-hover:text-emerald-300 transition"
+              >
+                Quản trị (Admin)
+              </h2>
+            </div>
+
+            <div class="portal-card__info">
+              <p class="text-sm text-slate-300 leading-relaxed text-center">
+                Quản lý kho sản phẩm trực tiếp qua MockAPI: thêm mới, cập nhật,
+                xóa, kiểm tra dữ liệu đầu vào, tìm kiếm và sắp xếp theo giá.
+              </p>
+            </div>
+          </a>
+        </div>
       </div>
-    </div>
+    </main>
+
+    <footer
+      class="border-t border-white/10 py-4 text-center text-xs text-slate-400"
+    >
+      © 2026 <strong class="text-white">📱 PhoneStore</strong> — Capstone JS
+      Project
+    </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
   </body>

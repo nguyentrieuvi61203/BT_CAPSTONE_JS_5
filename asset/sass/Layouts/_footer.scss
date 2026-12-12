@@ -1,0 +1,162 @@
+// Unified PhoneStore Footer (3-tier layout: Social bar -> 4-column info -> Copyright)
+.ps-footer {
+  background: linear-gradient(180deg, $color-dark 0%, $color-navy-deep 100%);
+  color: #cbd5e1;
+  margin-top: auto;
+  border-top: 1px solid $color-border-dark;
+
+  &__social-bar {
+    background: rgba(30, 58, 138, 0.32);
+    border-bottom: 1px solid $color-border-dark;
+  }
+
+  &__social-inner {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+
+    @include respond-to("sm") {
+      justify-content: center;
+      text-align: center;
+    }
+  }
+
+  &__social-text {
+    font-size: 0.875rem;
+    color: #e2e8f0;
+    font-weight: 500;
+  }
+
+  &__social-list {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+
+    a {
+      @include flex-center;
+      width: 2.15rem;
+      height: 2.15rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: $transition-base;
+
+      &:hover {
+        background: $color-primary;
+        border-color: $color-primary;
+        color: $color-white;
+        transform: translateY(-2px);
+      }
+    }
+  }
+
+  &__main {
+    max-width: 80rem;
+    margin: 0 auto;
+    padding: 2.75rem 1rem 2.25rem;
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.25fr;
+    gap: 2rem;
+
+    @include respond-to("lg") {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include respond-to("sm") {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: $color-white;
+    margin-bottom: 1rem;
+  }
+
+  &__desc {
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: #94a3b8;
+  }
+
+  &__links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: $transition-base;
+
+      i {
+        font-size: 0.78rem;
+        color: #60a5fa;
+      }
+
+      &:hover {
+        color: $color-white;
+        transform: translateX(3px);
+      }
+    }
+  }
+
+  &__contact {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.875rem;
+      color: #cbd5e1;
+
+      i {
+        width: 1.1rem;
+        text-align: center;
+        color: #60a5fa;
+      }
+    }
+  }
+
+  &__bottom {
+    background: rgba(2, 6, 23, 0.55);
+    border-top: 1px solid $color-border-dark;
+    padding: 1rem;
+    text-align: center;
+    font-size: 0.825rem;
+    color: #94a3b8;
+
+    strong {
+      color: $color-white;
+      font-weight: 600;
+    }
+  }
+}

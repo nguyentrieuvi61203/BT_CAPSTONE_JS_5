@@ -1,0 +1,37 @@
+// Colors - PhoneStore Theme
+$color-primary: #2563eb;
+$color-primary-hover: #1d4ed8;
+$color-secondary: #10b981;
+$color-secondary-hover: #059669;
+$color-dark: #0f172a;
+$color-dark-surface: #1e293b;
+$color-navy-deep: #0b1426;
+$color-navy-mid: #172554;
+$color-light: #f8fafc;
+$color-white: #ffffff;
+$color-border: #e2e8f0;
+$color-border-dark: rgba(255, 255, 255, 0.12);
+$color-text: #0f172a;
+$color-muted: #64748b;
+$color-danger: #dc2626;
+$color-warning: #d97706;
+
+// Typography
+$font-main: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+// Breakpoints (Responsive)
+$breakpoints: (
+  "sm": 640px,
+  "md": 768px,
+  "lg": 1024px,
+  "xl": 1280px
+);
+
+// Radius & Shadow
+$radius-md: 0.5rem;
+$radius-lg: 0.75rem;
+$radius-xl: 1rem;
+$shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.06);
+$shadow-md: 0 8px 20px rgba(15, 23, 42, 0.08);
+$shadow-nav: 0 4px 16px rgba(2, 6, 23, 0.28);
+$transition-base: all 0.22s ease-in-out;

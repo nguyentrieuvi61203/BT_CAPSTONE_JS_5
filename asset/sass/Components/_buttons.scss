@@ -1,0 +1,8 @@
+// Custom button enhancements (SASS)
+.btn-transition {
+  transition: $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}

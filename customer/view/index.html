@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📱 PhoneStore - Cửa hàng điện thoại</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="../../asset/css/main.css" />
+  </head>
+  <body class="bg-slate-50 text-gray-900 flex flex-col min-h-screen">
+    <!-- Unified Header / Navbar (transparent over hero, smooth transition on scroll) -->
+    <nav id="storeNavbar" class="ps-navbar ps-navbar--overlay">
+      <div class="ps-navbar__inner">
+        <div class="ps-navbar__left">
+          <a href="../../index.html" class="ps-navbar__brand">
+            <span>📱 PhoneStore</span>
+          </a>
+          <div class="ps-navbar__menu">
+            <a href="../../index.html" class="ps-navbar__link">
+              <i class="fa-solid fa-house"></i>
+              <span>Trang chủ</span>
+            </a>
+            <a
+              href="../../admin/view/index.html"
+              class="ps-navbar__link ps-navbar__link--switch"
+            >
+              <i class="fa-solid fa-user-gear"></i>
+              <span>Quản trị</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Cart button (only on Customer page) -->
+        <div class="ps-navbar__right">
+          <button
+            id="openCartBtn"
+            type="button"
+            class="ps-navbar__cart-btn"
+            aria-label="Mở giỏ hàng"
+          >
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>Giỏ hàng</span>
+            <span id="cartCount" class="ps-navbar__cart-badge">0</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <header class="ps-hero">
+      <div class="ps-hero__inner">
+        <div class="max-w-2xl">
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+            Smartphone Chính Hãng Tại PhoneStore
+          </h1>
+          <p class="text-blue-100 text-sm sm:text-base mt-3 leading-relaxed">
+            Khám phá các dòng iPhone và Samsung nổi bật với thông số rõ ràng,
+            giá tốt minh bạch và trải nghiệm đặt hàng nhanh chóng.
+          </p>
+          <div class="ps-hero__highlights">
+            <span>
+              <i class="fa-solid fa-shield-halved text-sky-300"></i>
+              Bảo hành 12 tháng
+            </span>
+            <span>
+              <i class="fa-solid fa-truck-fast text-sky-300"></i>
+              Miễn phí vận chuyển
+            </span>
+            <span>
+              <i class="fa-solid fa-rotate text-sky-300"></i>
+              Đổi trả trong 15 ngày
+            </span>
+          </div>
+        </div>
+        <div class="hidden md:flex items-center justify-center">
+          <a
+            href="#productSection"
+            class="inline-flex items-center gap-2 bg-white text-blue-700 hover:bg-blue-50 font-bold text-sm px-5 py-3 rounded-xl shadow-lg transition"
+          >
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span>Xem sản phẩm ngay</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main
+      id="productSection"
+      class="max-w-7xl mx-auto px-4 py-8 flex-1 w-full"
+    >
+      <!-- Thanh phân loại sản phẩm (được chuyển xuống dưới Banner) -->
+      <section class="ps-filter-bar" aria-label="Phân loại sản phẩm">
+        <div class="ps-filter-bar__title">
+          <i class="fa-solid fa-mobile-screen-button text-blue-600 text-lg"></i>
+          <h2>Danh sách sản phẩm</h2>
+          <span id="productCountBadge" class="ps-filter-bar__count">
+            0 sản phẩm
+          </span>
+        </div>
+
+        <div class="ps-filter-bar__controls">
+          <!-- Dropdown lọc sản phẩm theo yêu cầu đề bài -->
+          <div class="ps-filter-bar__select-wrap">
+            <label for="typeFilter">
+              <i class="fa-solid fa-filter"></i>
+              <span>Phân loại:</span>
+            </label>
+            <select
+              id="typeFilter"
+              class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500"
+            >
+              <option value="all">Tất cả hãng</option>
+              <option value="iphone">iPhone</option>
+              <option value="samsung">Samsung</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <div id="loadingState" class="text-center py-12 text-gray-500">
+        <i class="fa-solid fa-spinner fa-spin mr-2"></i>Đang tải danh sách sản
+        phẩm...
+      </div>
+      <div
+        id="productList"
+        class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+      ></div>
+    </main>
+
+    <!-- Unified Footer -->
+    <footer class="ps-footer">
+      <div class="ps-footer__social-bar">
+        <div class="ps-footer__social-inner">
+          <span class="ps-footer__social-text">
+            <i class="fa-solid fa-share-nodes mr-2 text-blue-400"></i>
+            Kết nối với PhoneStore trên các nền tảng mạng xã hội:
+          </span>
+          <div class="ps-footer__social-list">
+            <a href="#productSection" aria-label="Facebook" title="Facebook">
+              <i class="fa-brands fa-facebook-f"></i>
+            </a>
+            <a href="#productSection" aria-label="Instagram" title="Instagram">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="#productSection" aria-label="YouTube" title="YouTube">
+              <i class="fa-brands fa-youtube"></i>
+            </a>
+            <a href="#productSection" aria-label="TikTok" title="TikTok">
+              <i class="fa-brands fa-tiktok"></i>
+            </a>
+            <a href="#productSection" aria-label="GitHub" title="GitHub">
+              <i class="fa-brands fa-github"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="ps-footer__main">
+        <div>
+          <h3 class="ps-footer__title">
+            <span>📱 PhoneStore</span>
+          </h3>
+          <p class="ps-footer__desc">
+            Cửa hàng phân phối điện thoại chính hãng với mức giá cạnh tranh,
+            thông số minh bạch và dịch vụ chăm sóc khách hàng tận tâm.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="ps-footer__title">
+            <i class="fa-solid fa-tags text-blue-400"></i>
+            <span>Thương hiệu</span>
+          </h3>
+          <ul class="ps-footer__links">
+            <li>
+              <a href="#productSection" data-footer-filter="iphone">
+                <i class="fa-brands fa-apple"></i>
+                <span>iPhone</span>
+              </a>
+            </li>
+            <li>
+              <a href="#productSection" data-footer-filter="samsung">
+                <i class="fa-solid fa-mobile-screen"></i>
+                <span>Samsung</span>
+              </a>
+            </li>
+            <li>
+              <a href="#productSection" data-footer-filter="all">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Tất cả sản phẩm</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="ps-footer__title">
+            <i class="fa-solid fa-compass text-blue-400"></i>
+            <span>Điều hướng</span>
+          </h3>
+          <ul class="ps-footer__links">
+            <li>
+              <a href="../../index.html">
+                <i class="fa-solid fa-house"></i>
+                <span>Trang chủ</span>
+              </a>
+            </li>
+            <li>
+              <a href="./index.html">
+                <i class="fa-solid fa-store"></i>
+                <span>Cửa hàng</span>
+              </a>
+            </li>
+            <li>
+              <a href="../../admin/view/index.html">
+                <i class="fa-solid fa-user-gear"></i>
+                <span>Trang quản trị</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="ps-footer__title">
+            <i class="fa-solid fa-headset text-blue-400"></i>
+            <span>Liên hệ</span>
+          </h3>
+          <ul class="ps-footer__contact">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>TP. Hồ Chí Minh, Việt Nam</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>support@phonestore.vn</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>1900 6868</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-clock"></i>
+              <span>08:00 – 21:00 (Thứ 2 – CN)</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ps-footer__bottom">
+        © 2026 <strong>📱 PhoneStore</strong> — Hệ thống bán hàng &amp; quản trị
+        điện thoại.
+      </div>
+    </footer>
+
+    <!-- Drawer Giỏ hàng Flowbite -->
+    <div
+      id="cartDrawer"
+      class="fixed top-0 right-0 z-40 h-screen p-4 overflow-y-auto transition-transform translate-x-full bg-white w-full max-w-lg shadow-2xl flex flex-col"
+      tabindex="-1"
+      aria-labelledby="cart-drawer-label"
+    >
+      <div
+        class="flex items-center justify-between pb-4 border-b border-gray-200"
+      >
+        <h5
+          id="cart-drawer-label"
+          class="text-base font-bold text-gray-800 uppercase flex items-center gap-2"
+        >
+          <i class="fa-solid fa-cart-shopping text-blue-600"></i>
+          <span>Giỏ hàng của bạn</span>
+        </h5>
+        <button
+          id="closeCartBtn"
+          type="button"
+          class="text-gray-400 bg-transparent hover:bg-gray-200 hover:text-gray-900 rounded-lg text-sm w-8 h-8 inline-flex items-center justify-center"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto py-4">
+        <table class="w-full text-sm text-left text-gray-700">
+          <thead class="text-xs text-gray-700 uppercase bg-gray-100">
+            <tr>
+              <th class="px-2 py-2.5">Sản phẩm</th>
+              <th class="px-2 py-2.5 text-center">Số lượng</th>
+              <th class="px-2 py-2.5 text-right">Thành tiền</th>
+              <th class="px-2 py-2.5 text-center">Xóa</th>
+            </tr>
+          </thead>
+          <tbody id="cartTableBody" class="divide-y divide-gray-200"></tbody>
+        </table>
+      </div>
+
+      <div class="pt-4 border-t border-gray-200 space-y-3 bg-white">
+        <div
+          class="flex items-center justify-between text-lg font-bold text-gray-900"
+        >
+          <span>Tổng thanh toán:</span>
+          <span id="cartTotal" class="text-blue-700">$0</span>
+        </div>
+        <button
+          id="checkoutBtn"
+          type="button"
+          class="w-full inline-flex items-center justify-center gap-2 text-white bg-emerald-600 hover:bg-emerald-700 focus:ring-4 focus:ring-emerald-300 font-semibold rounded-lg text-sm px-5 py-3 transition"
+        >
+          <i class="fa-solid fa-credit-card"></i>
+          <span>Thanh toán ngay</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Toast thông báo -->
+    <div
+      id="toastAlert"
+      class="hidden fixed bottom-5 right-5 z-50 flex items-center w-full max-w-xs p-4 text-gray-700 bg-white rounded-lg shadow-lg border border-gray-200"
+      role="alert"
+    >
+      <div
+        class="inline-flex items-center justify-center flex-shrink-0 w-8 h-8 text-green-600 bg-green-100 rounded-lg"
+      >
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <div id="toastMessage" class="ms-3 text-sm font-medium">
+        Đã thêm vào giỏ hàng!
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@2.5.2/dist/flowbite.min.js"></script>
+    <script type="module" src="../controller/customer.js"></script>
+  </body>
+</html>

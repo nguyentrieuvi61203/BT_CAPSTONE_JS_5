@@ -1,0 +1,6 @@
+# Office temporary lock files
+~$*
+
+# OS files
+.DS_Store
+Thumbs.db
